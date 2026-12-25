@@ -1,0 +1,45 @@
+==================== 2026-12-25T04:03:32.237820Z | 01a2ab5e-470b-7153-bb32-deac46baf2cb ====================
+04:03:32.237942 [info ]: Installing dbt project and profile setup
+04:03:32.246873 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+04:03:32.246927 [info ]: Success Project created successfully!
+04:03:32.246942 [info ]: Info Project name: etl_2050_pathways
+04:03:32.246952 [info ]: Info Project directory: etl_2050_pathways
+04:03:35.959647 [info ]: Info Using existing profile 'etl_2050_pathways'
+04:03:35.959902 [info ]: Success Set profile 'etl_2050_pathways' in dbt_project.yml
+04:03:35.959945 [info ]: Validating profile inputs, adapters, and connection
+
+04:03:35.959987 [info ]: dbt 2.0.20
+04:03:35.960339 [info ]: Started loading project
+04:03:35.961772 [info ]: Loading ~/.dbt/profiles.yml
+04:03:35.963131 [info ]: Finished loading project [  0.00s]
+04:03:35.963281 [info ]: Started debugging
+04:03:35.963363 [info ]: Debugging profile: dev
+04:03:35.963394 [info ]: Debugging dbt version: 2.0.20
+04:03:35.963415 [info ]: Debugging platform: linux x86_64 (unix)
+04:03:35.963471 [info ]: Debugging adapter type: duckdb (remote)
+04:03:35.966300 [info ]: Debugging dependencies:
+  git: OK
+04:03:35.966444 [info ]: Debugging connection:
+  "path": "2050_pathways.duckdb",
+  "schema": "main",
+  "extensions": [
+    "httpfs"
+  ]
+04:03:35.967577 [debug]: DuckDB driver resolved: duckdb 1.5.4
+04:03:36.031686 [debug]: borrow_tlocal_connection() took 64.733965ms
+04:03:36.032834 [debug]: create_debug_span(...).entered() took 31.81µs
+04:03:36.033426 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 186.475µs
+04:03:36.033441 [debug]: reader.schema() took 315ns
+04:03:36.033491 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 645.716µs
+04:03:36.033522 [debug]: concat_batches + normalize_result_column_names took 26.839µs
+04:03:36.033534 [debug]: record_current_span_status_from_attrs took 9.577µs
+04:03:36.033545 [debug]: Query executed on node unknown:
+select 1 as id
+04:03:36.033564 [debug]: drop(query_span_guard) (span exit/export) took 26.826µs
+04:03:36.033631 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 1.923585ms
+04:03:36.033690 [info ]: Debugging connection test: OK
+04:03:36.035694 [info ]: Debugged All checks passed!
+04:03:36.035735 [info ]: Finished debugging [  0.07s]
+04:03:36.454162 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' successfully for target 'dev' [4.2s]

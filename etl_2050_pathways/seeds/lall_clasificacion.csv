@@ -1,0 +1,260 @@
+sitc_rev_3_code,label,ldc_code
+1,Live animals other than animals of division 03,LDC01
+11,"Meat of bovine animals, fresh, chilled or frozen",LDC01
+12,Other meat and edible meat offal,LDC01
+22,"Milk, cream and milk products (excluding butter, cheese)",LDC01
+25,"Birds' eggs, and eggs' yolks; egg albumin",LDC01
+34,"Fish, fresh (live or dead), chilled or frozen",LDC01
+36,"Crustaceans, mollusks and aquatic invertebrates",LDC01
+41,"Wheat (including spelt) and meslin, unmilled",LDC01
+42,Rice,LDC01
+43,"Barley, unmilled",LDC01
+44,"Maize (not including sweet corn), unmilled",LDC01
+45,"Cereals, unmilled (excluding wheat, rice, barley, maize)",LDC01
+54,Vegetables,LDC01
+57,"Fruits and nuts (excluding oil nuts), fresh or dried",LDC01
+71,Coffee and coffee substitutes,LDC01
+72,Cocoa,LDC01
+74,Tea and mate,LDC01
+75,Spices,LDC01
+81,Feeding stuff for animals (no unmilled cereals),LDC01
+91,Margarine and shortening,LDC01
+121,"Tobacco, unmanufactured; tobacco refuse",LDC01
+211,"Hides and skins (except furskins), raw",LDC01
+212,"Furskins, raw, other than hides & skins of group 211",LDC01
+222,Oil seeds and oleaginous fruits (excluding flour),LDC01
+223,"Oil seeds & oleaginous fruits (incl. flour, n.e.s.)",LDC01
+231,"Natural rubber & similar gums, in primary forms",LDC01
+244,"Cork, natural, raw & waste (incl. blocks, sheets)",LDC01
+245,Fuel wood (excluding wood waste) and wood charcoal,LDC01
+246,Wood in chips or particles and wood waste,LDC01
+261,Silk,LDC01
+263,Cotton,LDC01
+268,Wool and other animal hair (incl. wool tops),LDC01
+272,Crude fertilizers (excluding those of division 56),LDC01
+273,"Stone, sand and gravel",LDC01
+274,Sulphur and unroasted iron pyrites,LDC01
+277,"Natural abrasives, n.e.s. (incl. industri. diamonds)",LDC01
+278,Other crude minerals,LDC01
+291,"Crude animal materials, n.e.s.",LDC01
+292,"Crude vegetable materials, n.e.s.",LDC01
+321,"Coal, whether or not pulverized, not agglomerated",LDC01
+333,"Petroleum oils, oils from bitumin. materials, crude",LDC01
+342,Liquefied propane and butane,LDC01
+343,"Natural gas, whether or not liquefied",LDC01
+344,"Petroleum gases, other gaseous hydrocarbons, n.e.s.",LDC01
+345,"Coal gas, water gas & similar gases (excludinghydrocar.)",LDC01
+681,"Silver, platinum, other metals of the platinum group",LDC01
+682,Copper,LDC01
+683,Nickel,LDC01
+684,Aluminium,LDC01
+685,Lead,LDC01
+686,Zinc,LDC01
+687,Tin,LDC01
+16,"Meat, edible meat offal, salted, dried; flours, meals",LDC02
+17,"Meat, edible meat offal, prepared, preserved, n.e.s.",LDC02
+23,Butter and other fats and oils derived from milk,LDC02
+24,Cheese and curd,LDC02
+35,"Fish, dried, salted or in brine; smoked fish",LDC02
+37,"Fish, aqua. invertebrates, prepared, preserved, n.e.s.",LDC02
+46,Meal and flour of wheat and flour of meslin,LDC02
+47,Other cereal meals and flour,LDC02
+48,"Cereal preparations, flour of fruits or vegetables",LDC02
+56,"Vegetables, roots, tubers, prepared, preserved, n.e.s.",LDC02
+58,"Fruit, preserved, and fruit preparations (no juice)",LDC02
+59,"Fruit and vegetable juices, unfermented, no spirit",LDC02
+61,"Sugar, molasses and honey",LDC02
+62,Sugar confectionery,LDC02
+73,"Chocolate, food preparations with cocoa, n.e.s.",LDC02
+98,"Edible products and preparations, n.e.s.",LDC02
+111,"Non-alcoholic beverages, n.e.s.",LDC02
+112,Alcoholic beverages,LDC02
+122,"Tobacco, manufactured",LDC02
+232,Synthetic rubber,LDC02
+247,Wood in the rough or roughly squared,LDC02
+248,"Wood simply worked, and railway sleepers of wood",LDC02
+251,Pulp and waste paper,LDC02
+264,"Jute, other textile bast fibre, n.e.s., not spun; tow",LDC02
+265,"Vegetable textile fibres, not spun; waste of them",LDC02
+269,Worn clothing and other worn textile articles,LDC02
+421,"Fixed vegetable fats & oils, crude, refined, fractio.",LDC02
+422,"Fixed vegetable fats & oils, crude, refined, fract.",LDC02
+431,"Animal or veg. oils & fats, processed, n.e.s.; mixt.",LDC02
+621,"Materials of rubber (pastes, plates, sheets, etc.)",LDC02
+625,"Rubber tyres, tyre treads or flaps & inner tubes",LDC02
+629,"Articles of rubber, n.e.s.",LDC02
+633,Cork manufactures,LDC02
+634,"Veneers, plywood, and other wood, worked, n.e.s.",LDC02
+635,"Wood manufacture, n.e.s.",LDC02
+641,Paper and paperboard,LDC02
+281,Iron ore and concentrates,LDC03
+282,"Ferrous waste, scrape; remelting ingots, iron, steel",LDC03
+283,"Copper ores and concentrates; copper mattes, cemen",LDC03
+284,"Nickel ores & concentrates; nickel mattes, etc.",LDC03
+285,Aluminium ores and concentrates (incl. alumina),LDC03
+286,Ores and concentrates of uranium or thorium,LDC03
+287,"Ores and concentrates of base metals, n.e.s.",LDC03
+288,"Non-ferrous base metal waste and scrap, n.e.s.",LDC03
+289,"Ores & concentrates of precious metals; waste, scrap",LDC03
+322,"Briquettes, lignites and peat",LDC03
+325,"Coke & semi-cokes of coal, lign., peat; retort carbon",LDC03
+334,Petroleum oils or bituminous minerals > 70 % oil,LDC03
+335,"Residual petroleum products, n.e.s., related mater.",LDC03
+411,Animals oils and fats,LDC03
+511,"Hydrocarbons, n.e.s., & halogenated, nitr. derivative",LDC03
+514,Nitrogen-function compounds,LDC03
+515,"Organo-inorganic, heterocycl. compounds, nucl. acids",LDC03
+516,Other organic chemicals,LDC03
+522,"Inorganic chemical elements, oxides & halogen salts",LDC03
+523,"Metallic salts & peroxysalts, of inorganic acids",LDC03
+524,Other inorganic chemicals,LDC03
+531,Synth. organic colouring matter & colouring lakes,LDC03
+532,"Dyeing & tanning extracts, synth. tanning materials",LDC03
+551,"Essential oils, perfume & flavour materials",LDC03
+592,"Starche, wheat gluten; albuminoidal substances; glues",LDC03
+661,"Lime, cement, fabrica. constr. mat. (excludingglass, clay)",LDC03
+662,"Clay construction, refracto. construction materials",LDC03
+663,"Mineral manufactures, n.e.s.",LDC03
+664,Glass,LDC03
+667,"Pearls, precious & semi-precious stones",LDC03
+689,Miscellaneous no-ferrous base metals for metallur.,LDC03
+611,Leather,LDC04
+612,"Manufactures of leather, n.e.s.; saddlery & harness",LDC04
+613,"Furskins, tanned or dressed, excluding those of 8483",LDC04
+651,Textile yarn,LDC04
+652,"Cotton fabrics, woven",LDC04
+654,"Other textile fabrics, woven",LDC04
+655,"Knitted or crocheted fabrics, n.e.s.",LDC04
+656,"Tulles, trimmings, lace, ribbons & other small wares",LDC04
+657,"Special yarn, special textile fabrics & related",LDC04
+658,"Made-up articles, of textile materials, n.e.s.",LDC04
+659,"Floor coverings, etc.",LDC04
+831,"Travel goods, handbags & similar containers",LDC04
+841,"Men's clothing of textile fabrics, not knitted",LDC04
+842,"Women's clothing, of textile fabrics",LDC04
+843,"Men's or boy's clothing, of textile, knitted, croche.",LDC04
+844,"Women's clothing, of textile, knitted or crocheted",LDC04
+845,"Articles of apparel, of textile fabrics, n.e.s.",LDC04
+846,"Clothing accessories, of textile fabrics",LDC04
+848,"Articles of apparel, clothing access., excluding textile",LDC04
+851,Footwear,LDC04
+642,"Paper & paperboard, cut to shape or size, articles",LDC05
+665,Glassware,LDC05
+666,Pottery,LDC05
+673,"Flat-rolled prod., iron, non-alloy steel, not coated",LDC05
+674,"Flat-rolled prod., iron, non-alloy steel, coated, clad",LDC05
+675,Flat-rolled products of alloy steel,LDC05
+676,"Iron & steel bars, rods, angles, shapes & sections",LDC05
+677,"Rails & railway track construction mat., iron, steel",LDC05
+678,Wire of iron or steel,LDC05
+691,"Structures & parts, n.e.s., of iron, steel, aluminium",LDC05
+692,Metal containers for storage or transport,LDC05
+693,Wire products (excluding electrical) and fencing grills,LDC05
+694,"Nails, screws, nuts, bolts, rivets & the like, of metal",LDC05
+695,Tools for use in the hand or in machine,LDC05
+696,Cutlery,LDC05
+697,"Household equipment of base metal, n.e.s.",LDC05
+699,"Manufactures of base metal, n.e.s.",LDC05
+821,Furniture & parts,LDC05
+893,"Articles, n.e.s., of plastics",LDC05
+894,"Baby carriages, toys, games & sporting goods",LDC05
+895,"Office & stationery supplies, n.e.s.",LDC05
+897,"Jewellery & articles of precious materia., n.e.s.",LDC05
+898,"Musical instruments, parts; records, tapes & similar",LDC05
+899,"Miscellaneous manufactured articles, n.e.s.",LDC05
+781,Motor vehicles for the transport of persons,LDC06
+782,"Motor vehic. for transport of goods, special purpo.",LDC06
+783,"Road motor vehicles, n.e.s.",LDC06
+784,"Parts & accessories of vehicles of 722, 781, 782, 783",LDC06
+785,Motorcycles & cycles,LDC06
+266,Synthetic fibres suitable for spinning,LDC07
+267,Other man-made fibres suitable for spinning,LDC07
+512,"Alcohols, phenols, halogenat., sulfonat., nitrat. der.",LDC07
+513,"Carboxylic acids, anhydrides, halides, per.; derivati.",LDC07
+533,"Pigments, paints, varnishes and related materials",LDC07
+553,"Perfumery, cosmetics or toilet prepar. (excluding soaps)",LDC07
+554,"Soaps, cleansing and polishing preparations",LDC07
+562,Fertilizers (other than those of group 272),LDC07
+571,"Polymers of ethylene, in primary forms",LDC07
+572,"Polymers of styrene, in primary forms",LDC07
+573,Polymers of vinyl chloride or halogenated olefins,LDC07
+574,"Polyethers, epoxide resins; polycarbonat., polyesters",LDC07
+575,"Other plastics, in primary forms",LDC07
+579,"Waste, parings and scrap, of plastics",LDC07
+581,"Tubes, pipes and hoses of plastics",LDC07
+582,"Plates, sheets, films, foil & strip, of plastics",LDC07
+583,"Monofilaments, of plastics, cross-section > 1mm",LDC07
+591,"Insectides &  similar products, for retail sale",LDC07
+593,Explosives and pyrotechnic products,LDC07
+597,"Prepared addit. for miner. oils; lubricat., de-icing",LDC07
+598,"Miscellaneous chemical products, n.e.s.",LDC07
+653,"Fabrics, woven, of man-made fabrics",LDC07
+671,"Pig iron & spiegeleisen, sponge iron, powder & granu",LDC07
+672,"Ingots, primary forms, of iron or steel; semi-finis.",LDC07
+679,"Tubes, pipes & hollow profiles, fittings, iron, steel",LDC07
+786,Trailers & semi-trailers,LDC07
+791,Railway vehicles & associated equipment,LDC07
+882,Cinematographic & photographic supplies,LDC07
+711,"Vapour generating boilers, auxiliary plant; parts",LDC08
+713,"Internal combustion piston engines, parts, n.e.s.",LDC08
+714,"Engines & motors, non-electric; parts, n.e.s.",LDC08
+721,Agricultural machinery (excluding tractors) & parts,LDC08
+722,Tractors (excluding those of 71414 & 74415),LDC08
+723,Civil engineering & contractors' plant & equipment,LDC08
+724,"Textile & leather machinery, & parts thereof, n.e.s.",LDC08
+725,"Paper mill, pulp mill machinery; paper articles man.",LDC08
+726,"Printing & bookbinding machinery, & parts thereof",LDC08
+727,Food-processing machines (excluding domestic),LDC08
+728,"Other machinery for particular industries, n.e.s.",LDC08
+731,Machine-tools working by removing material,LDC08
+733,"Mach.-tools for working metal, excluding removing mate.",LDC08
+735,"Parts, n.e.s., & accessories for machines of 731, 733",LDC08
+737,Metalworking machinery (excludingmachine-tools) & parts,LDC08
+741,"Heating & cooling equipment & parts thereof, n.e.s.",LDC08
+742,Pumps for liquids,LDC08
+743,"Pumps (excluding liquid), gas compressors & fans; centr.",LDC08
+744,"Mechanical handling equipment, & parts, n.e.s.",LDC08
+745,"Other non-electr. machinery, tools & mechan. appar.",LDC08
+746,Ball or roller bearings,LDC08
+747,"Appliances for pipes, boiler shells, tanks, vats, etc.",LDC08
+748,Transmis. shafts,LDC08
+749,"Non-electric parts & accessor. of machinery, n.e.s.",LDC08
+762,"Radio-broadcast receivers, whether or not combined",LDC08
+763,Sound recorders or reproducers,LDC08
+772,"Apparatus for electrical circuits; board, panels",LDC08
+773,"Equipment for distributing electricity, n.e.s.",LDC08
+775,"Household type equipment, electrical or not, n.e.s.",LDC08
+793,"Ships, boats & floating structures",LDC08
+811,Prefabricated buildings,LDC08
+812,"Sanitary, plumbing, heating fixtures, fittings, n.e.s.",LDC08
+813,"Lighting fixtures & fittings, n.e.s.",LDC08
+872,"Instruments & appliances, n.e.s., for medical, etc.",LDC08
+873,"Meters & counters, n.e.s.",LDC08
+884,"Optical goods, n.e.s.",LDC08
+885,Watches & clocks,LDC08
+891,Arms & ammunition,LDC08
+716,"Rotating electric plant & parts thereof, n.e.s.",LDC09
+718,"Other power generating machinery & parts, n.e.s.",LDC09
+751,Office machines,LDC09
+752,"Automatic data processing machines, n.e.s.",LDC09
+759,"Parts, accessories for machines of groups 751, 752",LDC09
+761,"Television receivers, whether or not combined",LDC09
+764,"Telecommunication equipment, n.e.s.; & parts, n.e.s.",LDC09
+771,"Electric power machinery, and parts thereof",LDC09
+774,"Electro-diagnostic appa. for medical sciences, etc.",LDC09
+776,Cathode valves & tubes,LDC09
+778,"Electrical machinery & apparatus, n.e.s.",LDC09
+525,Radio-actives and associated materials,LDC10
+541,"Medicinal and pharmaceutical products, excluding 542",LDC10
+542,Medicaments (incl. veterinary medicaments),LDC10
+712,"Steam turbines & other vapour turbin., parts, n.e.s.",LDC10
+792,"Aircraft & associated equipment; spacecraft, etc.",LDC10
+871,"Optical instruments & apparatus, n.e.s.",LDC10
+874,"Measuring, analysing & controlling apparatus, n.e.s.",LDC10
+881,"Photographic apparatus & equipment, n.e.s.",LDC10
+351,Electric current,LDC99
+883,"Cinematograph films, exposed & developed",LDC99
+892,Printed matter,LDC99
+896,"Works of art, collectors' pieces & antiques",LDC99
+961,"Coin (other than gold coin), not being legal tender",LDC99
+971,"Gold, non-monetary (excluding gold ores and concentrates)",LDC99

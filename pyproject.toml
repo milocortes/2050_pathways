@@ -1,0 +1,11 @@
+[project]
+name = "2050-pathways"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dbt>=2.0.20",
+    "ipython>=9.19.1",
+    "polars[all]>=2.2.0",
+]
