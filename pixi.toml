@@ -1,0 +1,14 @@
+[workspace]
+authors = ["Hermilo Cortes <hermilocg@hotmail.com>"]
+channels = ['conda-forge']
+name = "2050_pathways"
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+version = "0.1.0"
+preview = ["pixi-build"]
+
+[tasks]
+
+[dependencies]
+r-base = ">=4.6.2,<4.7"
+r-concordance = { path = "packages/r-concordance" }
+r-duckdb = ">=2.0.1,<3"

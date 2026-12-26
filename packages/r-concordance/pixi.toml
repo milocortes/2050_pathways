@@ -1,0 +1,17 @@
+[package]
+name = "r-concordance"
+version = "2.1.0"
+
+[package.build.source]
+git = "https://github.com/insongkim/concordance.git"
+
+[package.build.backend]
+name = "pixi-build-r"
+version = "*"
+channels = [
+  "https://prefix.dev/pixi-build-backends",
+  "https://prefix.dev/conda-forge",
+]
+
+[package.host-dependencies]
+r-base = ">=4.6.2,<4.7"
