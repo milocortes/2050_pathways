@@ -1,12 +1,12 @@
-ldc_code,label
-LDC01,Primary products
-LDC02,Resource-based manufactures: agro-based
-LDC03,Resource-based manufactures: other
-LDC04,"Low technology manufactures: textile, garment and footwear"
-LDC05,Low technology manufactures: other products
-LDC06,Medium technology manufactures: automotive
-LDC07,Medium technology manufactures: process
-LDC08,Medium technology manufactures: engineering
-LDC09,High technology manufactures: electronic and electrical
-LDC10,High technology manufactures: other
-LDC99,Unclassified products
+ldc_code,label,label_broader
+LDC01,Primary products,Primary products
+LDC02,Resource-based manufactures: agro-based,Resource-based manufactures
+LDC03,Resource-based manufactures: other,Resource-based manufactures
+LDC04,"Low technology manufactures: textile, garment and footwear",Low technology manufactures
+LDC05,Low technology manufactures: other products,Low technology manufactures
+LDC06,Medium technology manufactures: automotive,Medium technology manufactures
+LDC07,Medium technology manufactures: process,Medium technology manufactures
+LDC08,Medium technology manufactures: engineering,Medium technology manufactures
+LDC09,High technology manufactures: electronic and electrical,High technology manufactures
+LDC10,High technology manufactures: other,High technology manufactures
+LDC99,Unclassified products,Unclassified products

@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('raw_latam_iso3_code') }}

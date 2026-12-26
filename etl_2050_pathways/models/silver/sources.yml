@@ -9,3 +9,11 @@ sources:
       - name: raw_lall_diccionario
       - name: raw_ocde_clasificacion
       - name: raw_ocde_diccionario
+      - name: raw_latam_iso3_code
+      - name: hs92_country_product_year_4
+        config:
+  - name: s3_atlas
+    tables:
+      - name: hs92_country_product_year_4
+        config:
+          external_location: "s3://cepcan-raw/atlas/hs92_country_product_year_4.csv"

@@ -6,6 +6,8 @@ dist/
 wheels/
 *.egg-info
 
+# R history
+R/.Rhistory
 # Virtual environments
 .venv
 # pixi environments
