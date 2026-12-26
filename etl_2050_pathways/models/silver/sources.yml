@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: file_system
+    schema: bronze
+    description: Clasificadores
+    tables:
+      - name: raw_lall_clasificacion
+      - name: raw_lall_diccionario
+      - name: raw_ocde_clasificacion
+      - name: raw_ocde_diccionario

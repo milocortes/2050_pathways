@@ -12,14 +12,10 @@ clean-targets:
 seeds:
   # Builds seeds into '<your_schema_name>_raw'
   etl_2050_pathways:
-    +schema: raw
-
+      +schema: bronze
 models:
   etl_2050_pathways:
-    +static_analysis: strict
-    # Materialize staging models as views, and marts as tables
-    lall:
+    silver:
       +enabled: true
       +materialized: table
-      +schema: lall
-      +tags: ['clasificadores']
+      +schema: silver
