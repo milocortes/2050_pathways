@@ -28,37 +28,46 @@ def _():
 @app.cell
 def _(engine):
     atlas_lall_cw = engine.sql('''
-    WITH 
-    atlas AS(
-        SELECT 
-            country_iso3_code,
-            product_hs92_code, 
-            year, 
-            export_value, 
-            export_rca 
-        FROM 
-            silver.hs92_country_product_year_4_latam
-    ), 
+    WITH atlas AS(
+    SELECT
+        country_iso3_code,
+        product_hs92_code,
+        year,
+        export_value,
+        export_rca
+    FROM
+        silver.hs92_country_product_year_4_latam
+    ),
     lall AS (
-        SELECT * FROM cw.lall_hs92
-    ), 
+    SELECT
+        *
+    FROM
+        cw.lall_hs92
+    ),
     lall_clasificacion AS (
-        SELECT * EXCEPT(label) FROM silver.lall_clasificacion
+    SELECT
+        * EXCEPT(label)
+    FROM
+        silver.lall_clasificacion
     ),
     atlas_pesos AS (
-        SELECT * FROM atlas LEFT JOIN lall ON atlas.product_hs92_code = lall.hs92
-    ), 
+    SELECT
+        *
+    FROM
+        atlas
+        LEFT JOIN lall ON atlas.product_hs92_code = lall.hs92
+    ),
     atlas_pesos_lall_code AS (
-        SELECT 
-            * 
-        FROM 
-            atlas_pesos 
-        LEFT JOIN 
-            lall_clasificacion 
-        ON 
-            atlas_pesos.sitc3 = lall_clasificacion.sitc_rev_3_code
+    SELECT
+        *
+    FROM
+        atlas_pesos
+        LEFT JOIN lall_clasificacion ON atlas_pesos.sitc3 = lall_clasificacion.sitc_rev_3_code
     )
-    SELECT * FROM atlas_pesos_lall_code
+    SELECT
+    *
+    FROM
+    atlas_pesos_lall_code
     '''
     ).pl()
     atlas_lall_cw

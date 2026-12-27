@@ -10,8 +10,8 @@ sources:
       - name: raw_ocde_clasificacion
       - name: raw_ocde_diccionario
       - name: raw_latam_iso3_code
-      - name: hs92_country_product_year_4
-        config:
+      - name: raw_top_edges_hs92
+      - name: raw_umap_layout_hs92
   - name: s3_atlas
     tables:
       - name: hs92_country_product_year_4
