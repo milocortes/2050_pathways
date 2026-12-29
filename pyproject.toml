@@ -9,5 +9,7 @@ dependencies = [
     "duckdb>=2.0.1",
     "ipython>=9.19.1",
     "marimo>=0.26.1",
+    "networkit>=11.3",
+    "networkx>=3.7",
     "polars[all]>=2.2.0",
 ]
