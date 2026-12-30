@@ -41,31 +41,177 @@ def _(mo):
     ## Algoritmos basados en Caminatas Aleatorias
 
     Los metodos de embedding de nodos basados en caminatas aleatorias están inpirados en el algoritmo **Word2Vec** (Mikolov, 2013) para embeddings de palabras y usado frecuentemente en *Procesamiento de Lenguaje Natural*. Word2Vec se basa en el supuesto que *las palabras son conocidas por la compañía que tienen*. Para una palabra determinada se genera una representación vectorial (embedding) mediante la creación de ventanas de contexto a partir de oraciones que contienen dicha palabra. Una ventana de contexto para una palabra dada suele consistir de $\ell$ palabras en una oración. Se asume que se tiene un conjunto de palabras $W$ donde cada palabra es identificada con un ID único $[w]$, donde $w=|W|$.
-
-    $\Theta(\ln n)$
-
-    \begin{equation}
-    q_{i, j}=\frac{\exp \left(e_{t, j}^T e_{s, i}\right)}{\sum_{\ell=1}^{|W|} \exp \left(e_{t, \ell}^T e_{s, i}\right)} .
-    \end{equation}
     """)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The key difference between shallow node embeddings (e.g., Node2Vec ) and deep node embeddings (e.g., GNNs ) is the choice of the encoder $\mathrm{ENC}(v, \mathcal{G})=\mathbf{z}_v \in \mathbb{R}^d$. Specifically, shallow node embedding techniques rely on embedding nodes into low-dimensional vectorial representations $\mathbf{z}_v$ via a shallow embedding lookup table such that the likelihood of preserving neighborhoods is maximized, i.e. nearby nodes should receive similar embeddings while distant nodes should receive distinct embedding. These techniques generalize the famous SkipGram model for obtaining low-dimensional word embeddings, in which sequences of words are now interpreted as sequences of nodes, e.g., given via randomly-generated walks:
+    La implementación de Word2Vec que consideramos usa un modelo conocido como **Skip-Gram** para aprender el embedding. Por ejemplo, considerando una ventana de contexto de tamaño 5 (esto es, tomamos $\ell = 2$) y la secuencia : "Graph *embedding maps* **nodes** *to vector* space". El modelo es entrenado para predecir las palabras en *cursivas* dada la palabra "**nodes**" como insumo. SkipGram asocia dos vectores de embeddings con cada palabra. Sea $\mathbf{E}_s$ y $\mathbf{E}_t$ las matrices de los embeddings "*fuente*" y "*target*". Estas matrices intentan capturar las relaciones entre las palabras de insumo y las palabras que pretenden predecir.
 
+    Para ambas matrices la *i*-esima columna (denotada respectivamente como $e_{s,i}$ y $e_{t,i}$) está asociada con la palabra $i \in [w]$. Como resultado esas matrices tienen dimensión $k \times w$ donde $k$ es la dimensión deseada del embedding.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Dada una palabra $i \in [w]$, la probabilidad $p_{i,j}$ de observar la palabra $j \in [w]$ en su vecindad es calculada por la función softmax $q_{i,j}$
+
+    \begin{equation}
+    q_{i, j}=\frac{\exp \left(e_{t, j}^T e_{s, i}\right)}{\sum_{\ell=1}^{|W|} \exp \left(e_{t, \ell}^T e_{s, i}\right)} .
+    \end{equation}
+
+
+    El modelo es entrenado mediante una estimación por maxima verosimilitud.
+
+    Para adaptar estos métodos basados en palabras a redes, es necesario encontrar nociones similares de *palabras*, *oraciones* y *palabras cercanas* que sean aplicables a las redes, así como ajustar la función objetivo que debe optimizarse. El reto principal es que para redes empíricas el número de nodos es mucho más grande que el corpus de palabras del entorno típico en el que se aplican técnicas de NLP.
+
+    En el algoritmo Node2Vec las palabras corresponden a los nodos de la red, y se generan secuencias (secuencias de nodos) via caminatas aleatorias en la gráfica. Se realizan caminatas aleatorias para un número predefinido de pasos para posteriormente construir las oraciones de estas caminatas. Considerando la siguiente gráfica, algunas posibles caminatas de tamaño 4 serían : $A \rightarrow B \rightarrow C \rightarrow B, B \rightarrow D \rightarrow C \rightarrow B$, y $C \rightarrow B \rightarrow D \rightarrow C$.
+
+
+
+
+    $\Theta(\ln n)$
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    img = mo.image(
+        src="https://github.com/milocortes/2050_pathways/blob/main/images/red.png?raw=true",
+        alt="Logo de Marimo",
+        width=500,
+        height=300,
+        rounded=True,
+        caption="Caminatas aleatorias en una gráfica dirigida. Tomado de Mining Complex Networks, 2nd Edition",
+    )
+    mo.hstack([img], justify="center")
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     Specifically, given a random walk $\mathcal{W}=\left(v_{\pi(1)}, \ldots, v_{\left.\pi_{( } k\right)}\right)$ of length $k$ starting at node $v \in \mathcal{V}$, the objective is to maximize the likelihood of observing node $v_{\pi(i)}$ given node $v$. This objective can be efficiently trained via stochastic gradient descent in a contrastive learning scenario
 
     \begin{equation}
-    \mathcal{L}=\sum_{w \in \mathcal{W}}-\log \left(\sigma\left(\mathbf{z}_v^{\top} \mathbf{z}_w\right)\right)+\sum_{w \sim \mathcal{V} \backslash \mathcal{W}}-\log \left(1-\sigma\left(\mathbf{z}_v^{\top} \mathbf{z}_w\right)\right),
+    \mathcal{L}=\sum_{w \in \mathcal{W}}-\log \left(\sigma\left(\mathbf{E}_s^{\top} \mathbf{E}_t\right)\right)+\sum_{w \sim \mathcal{V} \backslash \mathcal{W}}-\log \left(1-\sigma\left(\mathbf{E}_s^{\top} \mathbf{E}_t\right)\right),
     \end{equation}
 
     in which non-existent walks (so called negative examples) are sampled and trained jointly, and $\sigma$ denotes the sigmoid function. Noteworthy, the dot-product $\mathbf{z}_v^{\top} \mathbf{z}_w$ between the embeddings is usually used to measure similarity, but other similarity measures are applicable as well.
+    """)
 
-    Importantly, shallow node embeddings are trained in an unsupervised fashion, and can eventually be used as input for a given down-stream task, e.g., in node-level tasks $\mathbf{Z}_v$ can directly be used as input to a final classifier. For edge-level tasks, edge-level representations can be obtained via averaging $\frac{1}{2}\left(\mathbf{z}_v+\mathbf{z}_w\right)$ or via the Hadamard product $\mathbf{z}_v \odot \mathbf{Z}_w$.
 
-    Despite the simplicity of node embedding techniques, they are also subject to certain shortcomings. In particular, they fail to incorporate rich feature information attached to nodes and edges, and cannot be trivially applied to unseen graphs as learnable parameters are fixed to the nodes of a particular graph (making this approach transductive by nature and hard-to-scale due to the $\mathcal{O}(|\mathcal{V}| \cdot d)$ parameter complexity). However, it is still a commonly used technique to preserve structural graph information into fixed-size vectors, and is often times also used to generate inputs to GNNs for further processing in case the initial set of node features is not rich.
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Node2Vec considera una caminata aleatoria parametrizada. Dependiendo de esta parametrización, las caminatas son sesgadas a dos casos:
+    - **Breadth-First Search (BFS)** : Las caminatas tienden a permanecer cerca del nodo inicial, imitando al algoritmo **BFS**.
+    - **Depth-First Search (DFS)**: Las caminatas tienden a alejarse del nodo inicial, imitando el algoritmo **DFS**.
+
+    Las caminatas DFS tienden a preservar la vecindad de un nodo desde una perspectiva macro, mientras que el BFS busca preservar la perspectiva micro. La usuaria puede configurar el algoritmo entre estos dos extremos modificando los parámetros de Node2Vec, según lo requiera una aplicación determinada.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Construcción del Espacio Latente del Espacio-Producto con el algoritmo Node2Vec
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    El **Espacio-Producto** es una visualización que representa la interconexión entre productos, basada en las similitudes del conocimiento técnico (know-how) necesario para producirlos. El espacio-producto visualiza las trayectorias que los países pueden seguir para diversificarse. Los productos aparecen vinculados según su proximidad entre sí, la cual se determina a partir de la probabilidad de que ambos productos sean exportados conjuntamente.
+
+    El espacio producto detalla la interconexión de cerca de 900 productos, organizados en sectores codificados por colores, a partir de datos reales sobre la diversificación económica de diversos países en los últimos 50 años. Es posible situar a un país dentro de este espacio basándose en su cesta de exportaciones; esto permite comprender qué es capaz de producir, qué otros productos se encuentran **cerca** —es decir, a poca distancia en términos de capacidades técnicas— y definir trayectorias hacia la diversificación industrial. El análisis de los datos históricos de exportación revela cómo funciona la diversificación en la práctica: los países evolucionan desde lo que ya saben hacer hacia actividades cercanas o relacionadas, lo que se denomina **lo adyacente posible**.
+
+    La configuración irregular de este espacio implica que la diversificación no ocurre de manera uniforme; los países situados en la zona central —donde el espacio es más denso— disponen de muchas más oportunidades de diversificación que aquellos ubicados en la periferia. Los productos situados en la periferia requieren conocimientos técnicos difíciles de transferir a otras industrias; por ejemplo, el cultivo de café o la extracción de petróleo implican un saber hacer poco versátil. En cambio, la capacidad para fabricar camisas de hombre puede facilitar la producción de otras prendas (como pantalones de mujer), aunque guarda poca relación con la fabricación de maquinaria pesada o productos químicos.
+
+    El espacio producto permite predecir la evolución industrial de un país y ofrecer recomendaciones sobre qué productos priorizar, considerando tres criterios: una mayor complejidad económica (asociada a salarios más altos), una menor distancia (aprovechando los conocimientos técnicos ya existentes para reducir riesgos) y un mayor potencial de diversificación futura (al abrir la puerta a nuevos productos **adyacentes**).
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Del Espacio Producto a Espacio Latente
+
+    Para extraer información estructural del Espacio Producto a un espacio de menor dimensión (espacio latente o espacio de embedding) usaremos el algoritmo Node2Vec. Se configura el algoritmo para que la dimensión del embedding sea de 128. Así, transformamos el espacio producto en una representación matricial de 865 filas, cada una representando un nodo de la red, y 128 columnas, cada una representando la dimensión del embedding. La representación vectorial de los productos facilitará los cálculos para la construcción de indicadores de intensidad de especialización de los paises dada su especialización relativa ($RCA$).
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Taxonomía de estructuras productivas
+
+    Se solicita clasificar las economías de LAC en 3-4 arquetipos comparables dada su especialización de exportación (por ejemplo, agricultural commodity, mineral commodity, manufacturing and oil exporters) usando sus ventajas comparativa revelada.
+
+    Para esto, es preciso ponderar las ventajas comparativas reveladas de los paises a nivel agregado, por grupo de productos. Hasta este punto contamos con la representación vectorial de los productos. El siguiente paso consiste en agregar estos vectores de productos a nivel de grupo.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Agregación de palabras a documentos
+
+    Esta es una tarea frecuente en NLP, donde se calcula un conjunto de vectores de palabras para cada palabra del diccionario (*word embeddings*). El siguiente paso consiste en agregar estos vectores de palabras a nivel de documento.
+
+    Seegmiller (2023) propone construir esta agregación al representar el documento como un vector denso $X_i$ al calcular el promedio ponderado de los vectores de palabras que pertenecen a cada documento $x_k \in A_i$ :  
+
+    \begin{equation}
+    X_i=\sum_{x_k \in A_i} w_{i, k} x_k .
+    \end{equation}
+
+    este enfoque es sensible a la elección de los ponderedores $w_{i,k}$ con el objetivo de enfatizar palabras importantes en el documento.
+
+
+    Un enfoque común para seleccionar estos pesos es mediante *term-frequency-inverse-document-frequency (TF-IDF)*
+
+    \begin{equation}
+    w_{i, k} \equiv T F_{i, k} \times I D F_k .
+    \end{equation}
+
+    El primer componente del peso, term frecuency (TF), se define como:
+
+    \begin{equation}
+    T F_{i, k}=\frac{c_{i, k}}{\sum_j c_{i, j}},
+    \end{equation}
+
+    donde $c_{i,k}$ denota el conteo de la $k$-ésima palabra en el documento $i$, esto es, una medida de su importancia relativa dentro del documento.
+
+    Seegmiller, B., Papanikolaou, D., & Schmidt, L. D. (2023). Measuring document similarity with weighted averages of word embeddings. Explorations in Economic History, 87, 101494.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    La inverse-document frequency es :
+
+    \begin{equation}
+    I D F_k=\log \left(\frac{\# \text { of documents in sample }}{\# \text { of documents that include term } k}\right) .
+    \end{equation}
+
+    $IDF_k$ mide la capacidad informativa del término $k$ al subestimar palabras comunes que aparecen en muchos documentos ya que estos resultan menos indicativos del contenido de cualquier documento individual.
+
+    En suma, la ecuación otorga mayor peso a las palabras que son importantes para un documento (términos que aparecen con relativa frecuencia dentro de un documento determinado) y que son relativamente poco comunes (términos que no aparecen con frecuencia en el conjunto de todos los documentos).
+
+    Por tanto, dos documentos serán similares si emplean muchas palabras estrechamente relacionadas pero relativamente poco frecuentes. Si los documentos provienen de dos fuentes distintas —y, por consiguiente, utilizan un vocabulario diferente—, podría resultar razonable estimar los pesos IDF por separado para cada grupo de documentos.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Agregación de vectores de productos a grupos de productos
+
+    Se propone construir un indicador que agrupe las especializaciones relativas de los productos que exportan los países para medir la intensidad de especialización a nivel del grupo.
+
+    Representaremos un grupo como un vector denso $X_{c,i}$ el cual es un promedio ponderado de los vectores
     """)
 
 
@@ -237,8 +383,6 @@ def _(pl, rca):
     rca.select("country_iso3_code", "product_hs92_code", "export_rca").group_by("country_iso3_code", maintain_order=True).agg(
         **group_describe("export_rca")
     )
-
-    return
 
 
 @app.cell
