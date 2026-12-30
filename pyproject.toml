@@ -12,4 +12,5 @@ dependencies = [
     "networkit>=11.3",
     "networkx>=3.7",
     "polars[all]>=2.2.0",
+    "statsmodels>=0.15.0",
 ]
