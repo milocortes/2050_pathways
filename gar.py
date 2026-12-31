@@ -8,6 +8,8 @@ app = marimo.App(width="medium")
 def _():
     import marimo as mo
 
+    return (mo,)
+
 
 @app.cell
 def _():
@@ -54,7 +56,6 @@ def _(defl, gdp, nfci_q, np):
 
     # Restrict to textbook sample (Section 12.7.1, Table 12.3 footnote)
     df       = df.loc['1971-01-01':'2024-09-30']
-
     return (df,)
 
 
@@ -197,12 +198,18 @@ def _(df, np, pd, smf):
     gar5_stress   = results[0.05].predict(X_stress).values[0]
     print(f"\n  Stress (NFCI=2.0, as in 2008): GaR(5%) = {gar5_stress:.2f}%")
 
-    return
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Standard linear regression models the conditional mean $\mathbb{E}\left[y_t \mid x_t\right]=\alpha+\beta x_t$, where $\beta$ captures how $x_t$ affects the average value of $y_t$. Estimated via OLS, this minimizes the sum of squared residuals $\min _{\alpha, \beta} \sum_{t=1}^T\left(y_t-\alpha-\beta x_t\right)^2$. But what if we want to know how $x_t$ affects not just the average, but different parts of the distribution? How does $x_t$ affect the 10th percentile of $y_t$ representing downside outcomes? How does it affect the 90th nercentile renresenting unside outcomes? And crucially, are these effects symmetric?
 
-@app.cell
-def _():
-    return
+    Quantile regression, introduced by Koenker and Bassett Jr (1978), provides the answer For a given quantile $\tau \in(0,1)$, the $\tau$-th conditional quantile is modeled as
+
+    \begin{equation}
+    Q_\tau\left(y_t \mid x_t\right)=\alpha(\tau)+\beta(\tau) x_t .
+    \end{equation}
+    """)
 
 
 @app.cell

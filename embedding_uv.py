@@ -40,7 +40,7 @@ def _(mo):
     mo.md(r"""
     ## Algoritmos basados en Caminatas Aleatorias
 
-    Los metodos de embedding de nodos basados en caminatas aleatorias están inpirados en el algoritmo **Word2Vec** (Mikolov, 2013) para embeddings de palabras y usado frecuentemente en *Procesamiento de Lenguaje Natural*. Word2Vec se basa en el supuesto que *las palabras son conocidas por la compañía que tienen*. Para una palabra determinada se genera una representación vectorial (embedding) mediante la creación de ventanas de contexto a partir de oraciones que contienen dicha palabra. Una ventana de contexto para una palabra dada suele consistir de $\ell$ palabras en una oración. Se asume que se tiene un conjunto de palabras $W$ donde cada palabra es identificada con un ID único $[w]$, donde $w=|W|$.
+    Los metodos de embedding de nodos basados en caminatas aleatorias están inpirados en el algoritmo **Word2Vec** (Mikolov, 2013) para embeddings de palabras y usado frecuentemente en *Procesamiento de Lenguaje Natural*. Word2Vec se basa en el supuesto que *las palabras son conocidas por la compañía que tienen*. Para una palabra determinada se genera una representación vectorial (embedding) mediante la creación de ventanas de contexto a partir de oraciones que contienen dicha palabra. Una ventana de contexto para una palabra dada suele consistir de $\ell$ palabras precedentes y posteriores a la palabra en una oración. Se asume que se tiene un conjunto de palabras $W$ donde cada palabra es identificada con un ID único $[w]$, donde $w=|W|$.
     """)
 
 
@@ -211,7 +211,27 @@ def _(mo):
 
     Se propone construir un indicador que agrupe las especializaciones relativas de los productos que exportan los países para medir la intensidad de especialización a nivel del grupo.
 
-    Representaremos un grupo como un vector denso $X_{c,i}$ el cual es un promedio ponderado de los vectores
+    Representaremos un la intensidad de especialización de un grupo $i$ para el país $c$ como un la norma de un vector vector denso $X_{c,i}$ el cual es un promedio ponderado de los vectores de productos que pertenecen a cada grupo $x_p \in A_i$
+
+    \begin{equation}
+    X_{c,i}=\lVert \sum_{x_p \in A_i} w_{c, p} x_p \rVert.
+    \end{equation}
+
+
+    Los ponderadores $w_{c,p}$ se construyen considerando tres factores:
+
+    \begin{equation}
+    w_{i, p} \equiv RCA_{c,p} \times PCI_p \times  GMC_{c,p}
+    \end{equation}
+
+    Donde:
+    - La ventaja comparativa revelada, $RCA_{c,p}$, del país $c$ para el producto $p$,
+    - La complejidad del producto $PCI_p$,
+    - La proporción del producto exportado por el país con respecto a las exportaciones mundiales de dicho producto, *Global Market Share*, $GMS_{c,p}$.
+
+    El $RCA_{c,p}$ se utiliza para determinar la intensidad de los productos en los que cada país es competitivo, el $PCI_p$ pondera la complejidad de estos y el global market share pondera la importancia de las exportaciones del producto con respecto a su demanda mundial.
+
+    El indicador es reescalado entre 0 y 1, donde valores cercanos a 1 significan una mayor intensidad de especialización del país en el grupo de productos.
     """)
 
 
@@ -313,8 +333,9 @@ def _(G):
 
 
 @app.cell
-def _(umap_layout):
-    umap_layout
+def _():
+    #umap_layout
+    return
 
 
 @app.cell
@@ -343,7 +364,7 @@ def _(pl, umap_layout):
         ).with_columns(
             pl.col("product_hs92_code").cast(pl.String)
         )
-    rca
+    #rca
     return (rca,)
 
 
@@ -353,12 +374,13 @@ def _(pl, rca):
         (pl.col("pci") - pl.col("pci").min()) / (pl.col("pci").max() - pl.col("pci").min())
     ).with_columns(
         export_rca = pl.col("export_rca")*pl.col("global_market_share")*pl.col("pci")
+        #export_rca = (pl.col("export_rca")*(1 + pl.col("export_rca")))*pl.col("global_market_share")*pl.col("pci")
     ).pivot(
         "product_hs92_code", 
         index="country_iso3_code", 
         values="export_rca"
     ).fill_null(0.0).sort("country_iso3_code")
-    rca_pivot
+    #rca_pivot
     return (rca_pivot,)
 
 
@@ -368,7 +390,7 @@ def _():
 
 
 @app.cell
-def _(pl, rca):
+def _(pl):
     def group_describe(col: str, percentiles=(0.25, 0.5, 0.75)):
       expr = pl.col(col)
       return {
@@ -380,36 +402,40 @@ def _(pl, rca):
           "max": expr.max(),
       }
 
-    rca.select("country_iso3_code", "product_hs92_code", "export_rca").group_by("country_iso3_code", maintain_order=True).agg(
-        **group_describe("export_rca")
-    )
+    #rca.select("country_iso3_code", "product_hs92_code", "export_rca").group_by("country_iso3_code", maintain_order=True).agg(
+    #    **group_describe("export_rca")
+    #)
+    return
 
 
 @app.cell
-def _(pl, rca):
-    rca.select(
-        "country_iso3_code", "product_hs92_code", "export_rca", "pci"
-    ).with_columns(
-        (pl.col("pci") - pl.col("pci").min()) / (pl.col("pci").max() - pl.col("pci").min())
-    ).with_columns(
-        rca_ajustado = pl.col("export_rca")*pl.col("pci")
-    )
+def _():
+    #rca.select(
+    #    "country_iso3_code", "product_hs92_code", "export_rca", "pci"
+    #).with_columns(
+    #    (pl.col("pci") - pl.col("pci").min()) / (pl.col("pci").max() - pl.col("pci").min())
+    #).with_columns(
+    #    rca_ajustado = pl.col("export_rca")*pl.col("pci")
+    #)
+    return
 
 
 @app.cell
-def _(pl, rca):
-    rca.select(
-        "country_iso3_code", "product_hs92_code", "export_rca", "pci"
-    ).with_columns(
-        export_rca = pl.when(
-            pl.col("export_rca")>=1.0
-        ).then(1.0).otherwise(0.0)
-    )
+def _():
+    #rca.select(
+    #    "country_iso3_code", "product_hs92_code", "export_rca", "pci"
+    #).with_columns(
+    #    export_rca = pl.when(
+    #        pl.col("export_rca")>=1.0
+    #    ).then(1.0).otherwise(0.0)
+    #)
+    return
 
 
 @app.cell
-def _(rca_pivot):
-    rca_pivot
+def _():
+    #rca_pivot
+    return
 
 
 @app.cell
@@ -437,7 +463,7 @@ def _(g_np_embedding, np, pl, rca_pivot, umap_layout):
 
 
     design_mat = pl.concat([build_design_mat(pais) for pais in rca_pivot["country_iso3_code"].to_list() ])
-    design_mat
+    #design_mat
     return cs, design_mat
 
 
@@ -464,14 +490,14 @@ def _(engine):
         SELECT *  FROM lall_hs92_ldc_code 
     ''').pl()
 
-    lall_hs92_ldc_code
+    #lall_hs92_ldc_code
     return (lall_hs92_ldc_code,)
 
 
 @app.cell
 def _(engine):
     lall_diccionario = engine.sql('SELECT * FROM "silver"."lall_diccionario"').pl()
-    lall_diccionario
+    #lall_diccionario
     return (lall_diccionario,)
 
 
@@ -481,7 +507,7 @@ def _(lall_diccionario, lall_hs92_ldc_code):
         lall_diccionario, 
         on = "ldc_code"
     ).drop("ldc_code", "label")
-    lall_hs92_ldc_broader
+    #lall_hs92_ldc_broader
     return (lall_hs92_ldc_broader,)
 
 
@@ -496,17 +522,23 @@ def _(design_mat, lall_hs92_ldc_broader, pl):
     ).group_by("country_iso3_code", "label_broader","variable").agg(pl.col("intensidad").sum())
 
     intensidad_design_mat = intensidad_design_mat.pivot("variable", index=["country_iso3_code", "label_broader"] , values="intensidad")
-    intensidad_design_mat
+    #intensidad_design_mat
     return (intensidad_design_mat,)
 
 
 @app.cell
-def _(intensidad_design_mat, np):
-    np.apply_along_axis(
-        np.linalg.norm, 
-        1, 
-        intensidad_design_mat.drop("country_iso3_code", "label_broader").to_numpy()
-    )
+def _():
+    #np.apply_along_axis(
+    #    np.linalg.norm, 
+    #    1, 
+    #    intensidad_design_mat.drop("country_iso3_code", "label_broader").to_numpy()
+    #)
+    return
+
+
+@app.cell
+def _():
+    return
 
 
 @app.cell
@@ -520,7 +552,7 @@ def _(cs, intensidad_design_mat, np):
     ).pivot("label_broader", index="country_iso3_code" , values="norma").with_columns(
         (cs.numeric() - cs.numeric().min()) / (cs.numeric().max() - cs.numeric().min())
     )
-    intensidad_design_mat_norma
+    #intensidad_design_mat_norma
     return (intensidad_design_mat_norma,)
 
 
@@ -564,7 +596,7 @@ def _(cs, design_mat, np, pl, umap_layout):
     ).pivot("product_space_cluster_name", index="country_iso3_code" , values="norma").with_columns(
         (cs.numeric() - cs.numeric().min()) / (cs.numeric().max() - cs.numeric().min())
     )
-    intensidad_cluster_sp_norma
+    #intensidad_cluster_sp_norma
     return (intensidad_cluster_sp_norma,)
 
 
@@ -625,7 +657,7 @@ def _(cs, design_mat, hs92_grupos, np, pl):
     ).pivot("cluster_name", index="country_iso3_code" , values="norma").with_columns(
         (cs.numeric() - cs.numeric().min()) / (cs.numeric().max() - cs.numeric().min())
     )
-    intensidad_cluster_hs92_norma
+    #intensidad_cluster_hs92_norma
     return (intensidad_cluster_hs92_norma,)
 
 
